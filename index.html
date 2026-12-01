@@ -205,14 +205,14 @@ td input{margin:0;min-height:38px;padding:5px 8px}
   <h2>الحياة في إيڤارا</h2>
   <p class="mut" style="margin-top:10px">صالة تطل على أضواء مسقط والجبال، غرف هادئة، ولوبي بفخامة الفنادق، وحديقة على السطح للسهرات.</p>
   <div class="life">
-    <figure class="lv big" data-gal="401" data-i="0"><img src="assets/u/401/401-01_living_from_entrance.jpg?v=3" alt="الصالة" loading="lazy"><figcaption><b>الصالة</b><span>شقة 401 — شاهد 35 صورة من كل زاوية</span></figcaption></figure>
+    <figure class="lv big" data-gal="401" data-i="0"><img src="assets/u/401/401-01_living_from_entrance.jpg?v=4" alt="الصالة" loading="lazy"><figcaption><b>الصالة</b><span>شقة 401 — شاهد 35 صورة من كل زاوية</span></figcaption></figure>
     <figure class="lv" data-gal="GF" data-i="22"><img src="assets/u/GF/GF-32_lobby_feature_wall.jpg" alt="اللوبي" loading="lazy"><figcaption><b>اللوبي</b><span>مدخل بطابع فندقي</span></figcaption></figure>
     <figure class="lv" data-gal="GF" data-i="26"><img src="assets/u/GF/GF-50_pool_from_gym.jpg" alt="المسبح" loading="lazy"><figcaption><b>المسبح</b><span>للسكان في الدور الأرضي</span></figcaption></figure>
     <figure class="lv" data-gal="GF" data-i="25"><img src="assets/u/GF/GF-41_gym_from_door.jpg" alt="النادي الرياضي" loading="lazy"><figcaption><b>النادي الرياضي</b><span>بجوار المسبح</span></figcaption></figure>
-    <figure class="lv" data-gal="401" data-i="25"><img src="assets/u/401/401-27_master_east.jpg?v=3" alt="غرفة النوم" loading="lazy"><figcaption><b>غرفة النوم</b><span>هدوء وإضاءة دافئة</span></figcaption></figure>
-    <figure class="lv" data-gal="401" data-i="8"><img src="assets/u/401/401-09_kitchen_counter.jpg?v=3" alt="المطبخ" loading="lazy"><figcaption><b>المطبخ</b><span>خزائن زرقاء وخشب البلوط</span></figcaption></figure>
+    <figure class="lv" data-gal="401" data-i="25"><img src="assets/u/401/401-27_master_east.jpg?v=4" alt="غرفة النوم" loading="lazy"><figcaption><b>غرفة النوم</b><span>هدوء وإضاءة دافئة</span></figcaption></figure>
+    <figure class="lv" data-gal="401" data-i="8"><img src="assets/u/401/401-09_kitchen_counter.jpg?v=4" alt="المطبخ" loading="lazy"><figcaption><b>المطبخ</b><span>خزائن زرقاء وخشب البلوط</span></figcaption></figure>
     <figure class="lv wide3" data-gal="RF" data-i="2"><img data-rf="RF-03_lounge_pergola" src="assets/u/RFN/RF-03_lounge_pergola.jpg" alt="حديقة السطح" loading="lazy"><figcaption><b>حديقة السطح</b><span>برجولتا جلسة وطعام، عشب وأشجار زيتون — 5 صور</span></figcaption></figure>
-    <figure class="lv" data-gal="401" data-i="30" style="grid-column:1/-1"><img src="assets/u/401/401-33_bath01_east.jpg?v=3" alt="الحمام" loading="lazy"><figcaption><b>الحمامات</b><span>تصميم موحد لكل الحمامات</span></figcaption></figure>
+    <figure class="lv" data-gal="401" data-i="30" style="grid-column:1/-1"><img src="assets/u/401/401-33_bath01_east.jpg?v=4" alt="الحمام" loading="lazy"><figcaption><b>الحمامات</b><span>تصميم موحد لكل الحمامات</span></figcaption></figure>
   </div>
   <p class="note" style="margin-top:14px">الصور الداخلية تصورات من نموذج التصميم المعتمد للدور الرابع، والتصميم نفسه يتكرر في بقية الأدوار. قد تختلف بعض التفاصيل عند التسليم النهائي.</p>
 </div></section>
@@ -292,7 +292,7 @@ const rfK=()=>($("extImg").getAttribute("href")||"").includes("ext-bh")?"RFN":"R
 function applyRoofTime(){const k=rfK();const pi=$("phImg");if(pi)pi.src=`assets/u/${k}/RF-01_aerial.jpg`;document.querySelectorAll("[data-rf]").forEach(e=>{e.src=`assets/u/${k}/${e.dataset.rf}.jpg`})}
 const galKey=u=>u.kind==='shop'?'GF':mdl(u)?'40'+mdl(u).n:null;
 const galOf=u=>{const k=galKey(u);if(!k)return [];let L=GAL[k];if(u.kind==='shop'){const n=String(u.shopN||0).padStart(2,'0');L=L.filter(x=>x[0].includes('shop'+n+'_'))}return L.map(x=>({k,f:x[0],ar:x[1],en:x[2]}))};
-const PHV=new Set(['401','402','403','404']);const gsrc=(g,t)=>`assets/u/${g.k}/${t?'t_':''}${g.f}.jpg${PHV.has(g.k)?'?v=3':''}`;
+const PHV=new Set(['401','402','403','404']);const gsrc=(g,t)=>`assets/u/${g.k}/${t?'t_':''}${g.f}.jpg${PHV.has(g.k)?'?v=4':''}`;
 function units(){const out=base.map(b=>({...(U[b.code]||{}),...b}));
   for(const [c,d] of Object.entries(U))if(d.custom)out.push({...d,code:c});
   for(const u of out)u.status=loaded?(['reserved','sold'].includes(u.status)?u.status:'available'):'unknown';return out}
@@ -393,7 +393,7 @@ document.addEventListener('keydown',e=>{if(!$('mod').classList.contains('on')||!
 function showMod(){$('mod').classList.add('on');$('mx').focus()}function hideMod(){$('mod').classList.remove('on');$('mbody').querySelectorAll('video').forEach(v=>v.pause())}
 
 /* ================= public sections ================= */
-function renderModels(){$('mgrid').innerHTML=MODELS.map(m=>{const av=units().filter(u=>u.model===m.n&&u.status==='available').length;return `<button class="mc" data-model="${m.n}"><img src="assets/plan-0${m.n}.jpg" alt="مخطط النموذج ${m.n}" loading="lazy" onmouseover="this.dataset.p=this.src;this.src='assets/u/40${m.n}/t_'+GAL['40${m.n}'][0][0]+'.jpg${PHV.has('40'+m.n)?'?v=3':''}'" onmouseout="if(this.dataset.p)this.src=this.dataset.p"><div><h3>النموذج ${m.n}</h3><dl><dt>الغرف</dt><dd>${m.beds===2?'غرفتا نوم':'غرفة نوم'}</dd><dt>المساحة</dt><dd>${m.sale.toFixed(2)} م²</dd><dt>السعر</dt><dd>${omr(Math.round(m.sale*320))}</dd><dt>شرفات</dt><dd>${m.bal.toFixed(2)} م²</dd><dt>المتاح</dt><dd>${loaded?av+' من 9':'9 شقق'}</dd></dl></div></button>`}).join('')}
+function renderModels(){$('mgrid').innerHTML=MODELS.map(m=>{const av=units().filter(u=>u.model===m.n&&u.status==='available').length;return `<button class="mc" data-model="${m.n}"><img src="assets/plan-0${m.n}.jpg" alt="مخطط النموذج ${m.n}" loading="lazy" onmouseover="this.dataset.p=this.src;this.src='assets/u/40${m.n}/t_'+GAL['40${m.n}'][0][0]+'.jpg${PHV.has('40'+m.n)?'?v=4':''}'" onmouseout="if(this.dataset.p)this.src=this.dataset.p"><div><h3>النموذج ${m.n}</h3><dl><dt>الغرف</dt><dd>${m.beds===2?'غرفتا نوم':'غرفة نوم'}</dd><dt>المساحة</dt><dd>${m.sale.toFixed(2)} م²</dd><dt>السعر</dt><dd>${omr(Math.round(m.sale*320))}</dd><dt>شرفات</dt><dd>${m.bal.toFixed(2)} م²</dd><dt>المتاح</dt><dd>${loaded?av+' من 9':'9 شقق'}</dd></dl></div></button>`}).join('')}
 function renderContact(){if(CFG.name)$('pName').textContent=CFG.name;$('cPhone').textContent=CFG.phone||'يُضاف من الإعدادات';$('cWa').href=wa('مرحبًا، أرغب بمعرفة تفاصيل مشروع إيڤارا ريزيدنس');
   if(CFG.map&&/^https:\/\//.test(CFG.map))$('cMap').href=CFG.map;if(CFG.addr)$('cAddr').textContent=CFG.addr;if(CFG.dev)$('cDev').textContent=CFG.dev;$('cHand').textContent=CFG.handover?'التسليم المتوقع: '+CFG.handover:''}
 function refresh(){const us=units();$('sAv').textContent=loaded?us.filter(u=>u.status==='available').length:'—';renderRail();renderLevel();renderDock();drawZones();buildPins();renderModels();renderContact();if(selUnit&&$('side').classList.contains('on'))openUnit(selUnit);if(admin)renderAdmin()}
