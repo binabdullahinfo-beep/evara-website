@@ -764,7 +764,7 @@ const hand=h=>{const m=String(h||'').match(/الربع (الأول|الثاني|
 const ICALL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg>';
 const ICHAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm0 16.2a7.2 7.2 0 0 1-3.7-1l-.3-.2-2.7.7.7-2.6-.2-.3A7.2 7.2 0 1 1 12 19.2zm4-5.4c-.2-.1-1.3-.6-1.5-.7s-.3-.1-.5.1l-.7.8c-.1.2-.3.2-.5.1a5.9 5.9 0 0 1-2.9-2.6c-.2-.4.2-.4.6-1.2a.4.4 0 0 0 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4a.8.8 0 0 0-.6.3 2.4 2.4 0 0 0-.8 1.8 4.2 4.2 0 0 0 .9 2.3 9.6 9.6 0 0 0 3.7 3.3c1.4.6 1.9.6 2.6.5a2.2 2.2 0 0 0 1.4-1 1.8 1.8 0 0 0 .1-1c0-.1-.2-.1-.4-.2z"/></svg>';
 function renderNav(){const n=$('nav');if(!n)return;const open=n.classList.contains('open');
-  const links=[['#models','النماذج','Models'],['#life','الحياة في إيڤارا','Life at EVARA'],['#gallery','الواجهة','Exterior'],...(typeof pHas==='function'&&pHas()?[['#build','الإنجاز','Progress']]:[]),['#faq','الأسئلة','FAQ'],['#contact','تواصل معنا','Contact']];
+  const links=[['#models','النماذج','Models'],['#life','الحياة في إيڤارا','Life at EVARA'],['#gallery','الواجهة','Exterior'],...(typeof PRG!=='undefined'&&PRG?[['#build','الإنجاز','Progress']]:[]),['#faq','الأسئلة','FAQ'],['#contact','تواصل معنا','Contact']];
   const w=waLink('مرحبًا، أرغب بحجز زيارة لمشروع إيڤارا ريزيدنس');
   n.innerHTML=`<a class="nbrand" href="#exp" aria-label="${T('إيڤارا ريزيدنس، إلى أعلى الصفحة','EVARA Residences, back to top')}"><span class="logo"><svg class="lg"><use href="#evLogo"/></svg></span></a>
   <nav class="nlinks" id="nlinks" aria-label="${T('أقسام الصفحة','Page sections')}">${links.map(([h,a,e])=>`<a href="${h}">${T(a,e)}</a>`).join('')}</nav>
@@ -880,7 +880,7 @@ function pNow(){const now=PS.filter(s=>{const a=pAct(s);return a>0&&a<1});
   const nx=PS.find(s=>pAct(s)<1);return nx?[T('المرحلة التالية','Next stage'),T(nx[1],nx[2])]:[T('الحالة','Status'),T('اكتمل البناء','Construction complete')]}
 function pDelta(){const h=(PRG&&Array.isArray(PRG.hist)?PRG.hist:[]).filter(x=>x&&x.d).sort((a,b)=>a.d<b.d?-1:1);if(h.length<2)return '';
   const a=h[h.length-2],d=Math.round((h[h.length-1].p-a.p)*10)/10;return d>0?T(`+${d}% منذ ${pDate(a.d)}`,`+${d}% since ${pDate(a.d)}`):''}
-function renderBuild(){const sec=$('build'),el=$('buildB');if(!sec||!el)return;const on=pHas();sec.hidden=!on;if(!on){el.innerHTML='';return}
+function renderBuild(){const sec=$('build'),el=$('buildB');if(!sec||!el)return;const on=!!PRG;sec.hidden=!on;if(!on){el.innerHTML='';return}
   const tot=pTot(),[nt,nv]=pNow(),dl=pDelta();sec.setAttribute('aria-label',T('نسبة الإنجاز','Construction progress'));
   el.innerHTML=`<div class="bhead"><div><h2>${T('نسبة الإنجاز','Construction progress')}</h2><p class="mut">${T('يحدّثها فريق المشروع من موقع البناء. لكل مرحلة وزن حسب حجمها من المبنى، والنسبة تُحسب من حالة كل دور.','Updated by the project team from the site. Each stage is weighted by its share of the building, and the figure is calculated from the status of every floor.')}</p></div></div>
   <div class="bgrid"><div class="bsum"><div class="ring" style="--p:${pF0(tot)}" role="img" aria-label="${T('نسبة الإنجاز','Completion')} ${pF0(tot)}%"><div><b>${pF0(tot)}%</b><span>${T('نسبة الإنجاز','complete')}</span></div></div>
@@ -894,7 +894,7 @@ async function aPrg(){const box=$('tab-prg');if(!box)return;if(!PRG)await loadPr
   box.querySelectorAll('details[data-k]').forEach(d=>d.open?pOpen.add(d.dataset.k):pOpen.delete(d.dataset.k));
   const tot=pTot();
   box.innerHTML=`<div class="card ptop"><div class="ring sm" style="--p:${pF0(tot)}"><div><b>${pF1(tot)}%</b></div></div><div><h3>${T('نسبة إنجاز البناء','Construction progress')}</h3>
-   <p class="mut" id="pUpd">${pHas()?T('آخر تحديث: ','Last updated: ')+esc(pDate(PRG.updated_at)):T('لم تُسجل أي مرحلة بعد. قسم نسبة الإنجاز يظهر للعملاء بعد أول تحديث.','Nothing recorded yet. The progress section appears to buyers after the first update.')}</p>
+   <p class="mut" id="pUpd">${T('آخر تحديث: ','Last updated: ')+esc(pDate(PRG.updated_at))}</p>
    <p class="note">${T('افتح المرحلة واختر حالة كل دور أو بند: لم يبدأ، جاري (بدأ ولم يكتمل، يُحسب نصفه)، مكتمل. كل ضغطة تُحفظ تلقائيًا وتظهر للعملاء فورًا. حدّثها من الموقع مرة في الأسبوع على الأقل.','Open a stage and set each floor or item: not started, in progress (started but not finished, counts as half), done. Every tap saves automatically and shows to buyers instantly. Update it from site at least once a week.')}</p></div></div>
   <div class="card plist">${PS.map(s=>{const a=pAct(s)*100;return `<details data-k="${s[0]}"${a>=100?' class="done"':''}${pOpen.has(s[0])?' open':''}><summary><b>${esc(T(s[1],s[2]))}</b><em>${pF1(a)}%</em><i class="pbar"><i style="width:${a.toFixed(1)}%"></i></i><small class="mut">${T('الوزن','Weight')} ${pW(s[0])}% · ${s[4]==='F'?T('حسب الأدوار','by floor'):T(s[4].length+' بنود',s[4].length+' items')}</small></summary>
    <div class="pparts">${s[5]?`<p class="note phint">${esc(T(s[5][0],s[5][1]))}</p>`:''}${pParts(s).map(p=>{const v=pV(s[0],p),nm=pPartName(s,p);return `<div class="prow"><span>${esc(nm)}</span><div class="seg" role="group" aria-label="${esc(nm)}">${PSL.map(([x,ar,en])=>`<button type="button" data-ps="${s[0]}|${p}|${x}" data-v="${x}" aria-pressed="${v===x}">${T(ar,en)}</button>`).join('')}</div></div>`}).join('')}
@@ -934,7 +934,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='pwF')return;e.pre
   const {data,error}=await sb.from('progress').update({weights:w,pct}).eq('id',1).select().maybeSingle();
   if(error||!data){PRG.weights=old;toast(T('تعذر الحفظ: ','Could not save: ')+(error?error.message:T('للمدير فقط','manager only')));return}
   PRG=data;toast(T('حُفظت الأوزان','Weights saved'));aPrg();renderBuild();renderFacts()});
-{const _f=renderFacts;renderFacts=function(){_f();const el=$('facts');if(!el||!pHas())return;const last=el.lastElementChild;
+{const _f=renderFacts;renderFacts=function(){_f();const el=$('facts');if(!el||!PRG)return;const last=el.lastElementChild;
    if(last&&!last.querySelector('.fprg'))last.insertAdjacentHTML('beforeend',`<a class="fprg" href="#build">${T('نسبة الإنجاز','Progress')} ${pF0(pTot())}%</a>`)};
  const _sl=setLang;setLang=function(l){_sl(l);renderBuild();renderFacts();const t=$('tab-prg');if(t&&!t.hidden)aPrg()};}
 if(sb)loadProgress();
