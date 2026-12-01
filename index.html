@@ -292,7 +292,7 @@ const rfK=()=>($("extImg").getAttribute("href")||"").includes("ext-bh")?"RFN":"R
 function applyRoofTime(){const k=rfK();const pi=$("phImg");if(pi)pi.src=`assets/u/${k}/RF-01_aerial.jpg`;document.querySelectorAll("[data-rf]").forEach(e=>{e.src=`assets/u/${k}/${e.dataset.rf}.jpg`})}
 const galKey=u=>u.kind==='shop'?'GF':mdl(u)?'40'+mdl(u).n:null;
 const galOf=u=>{const k=galKey(u);if(!k)return [];let L=GAL[k];if(u.kind==='shop'){const n=String(u.shopN||0).padStart(2,'0');L=L.filter(x=>x[0].includes('shop'+n+'_'))}return L.map(x=>({k,f:x[0],ar:x[1],en:x[2]}))};
-const PHV=new Set(['401','402']);const gsrc=(g,t)=>`assets/u/${g.k}/${t?'t_':''}${g.f}.jpg${PHV.has(g.k)?'?v=3':''}`;
+const PHV=new Set(['401','402','403']);const gsrc=(g,t)=>`assets/u/${g.k}/${t?'t_':''}${g.f}.jpg${PHV.has(g.k)?'?v=3':''}`;
 function units(){const out=base.map(b=>({...(U[b.code]||{}),...b}));
   for(const [c,d] of Object.entries(U))if(d.custom)out.push({...d,code:c});
   for(const u of out)u.status=loaded?(['reserved','sold'].includes(u.status)?u.status:'available'):'unknown';return out}
