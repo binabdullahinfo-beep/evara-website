@@ -122,7 +122,7 @@ html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{font-family:Poppins,Alexandri
 @media(max-width:860px){.life{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.lv.wide3{grid-column:1/-1}}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 /* modal + admin */
-.mod{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px}.mod.on{display:flex}
+.mod{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px}.mod.on{display:flex}
 .box{background:#121725;border:1px solid var(--line);border-radius:20px;max-width:960px;width:100%;max-height:92vh;overflow:auto;padding:clamp(18px,3vw,30px);position:relative}
 .ud{display:grid;grid-template-columns:1.15fr 1fr;gap:24px}.ud img{width:100%;border-radius:12px;background:#fff}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}th{color:var(--mut);font-weight:600}
@@ -138,7 +138,7 @@ input,select,textarea{display:block;width:100%;margin-top:4px;font:16px "IBM Ple
 td input{margin:0;min-height:38px;padding:5px 8px}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
 .scroll{overflow-x:auto}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#0b0d12;padding:10px 18px;border-radius:99px;z-index:60;display:none;font-weight:600}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#0b0d12;padding:10px 18px;border-radius:99px;z-index:90;display:none;font-weight:600}
 @media(max-width:760px){.scard{bottom:auto;top:120px;width:200px;inset-inline-end:auto;inset-inline-start:16px}.fplane{max-width:84vw}.hero{inset-inline:0;max-width:none;bottom:0;padding:140px 18px 22px;background:linear-gradient(180deg,transparent,rgba(6,8,13,.9) 42%)}.hero h1{font-size:64px}.hero p{font-size:15px;margin:6px 0 16px}body.intro .rail{display:none}.tabs button{padding:6px 11px}.top{gap:8px}.top .pill.w{display:none}.rail{top:auto;bottom:118px;transform:none}.rail button{width:40px;height:30px;font-size:12px}
 .hero{bottom:24px}.stats{margin-top:18px}.lvlname{top:118px}.side{top:auto;bottom:0;inset-inline:0;width:auto;max-height:78%;border-radius:20px 20px 0 0;transform:translateY(105%)!important}.side.on{transform:none!important}.ud{grid-template-columns:1fr}.hc{width:200px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
@@ -161,6 +161,9 @@ td input{margin:0;min-height:38px;padding:5px 8px}
 .sbar a.pill{flex:0 0 auto}
 .sbar svg{width:18px;height:18px}
 html.sheet,html.sheet body{overflow:hidden}
+.thx{position:fixed;z-index:85;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);width:min(460px,calc(100vw - 28px));display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:18px;background:#10141e;border:1px solid rgba(143,224,178,.45);box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+.thx.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.thx i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#8fe0b2;color:#0b0d12;font:700 20px/1 system-ui;font-style:normal}
+.thx b{display:block;font:700 17px Alexandria;margin-bottom:4px}.thx p{margin:0;color:var(--mut);font-size:14px;line-height:1.6}.thx button{margin-inline-start:auto;flex:none;background:none;border:0;color:var(--mut);font-size:22px;line-height:1;cursor:pointer;padding:0 2px}
 @media(max-width:760px){.side{position:fixed!important;inset:0!important;max-height:none!important;width:auto!important;border-radius:0!important;z-index:60;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0c0f17!important}
  .side .x{position:fixed;top:calc(12px + env(safe-area-inset-top));inset-inline-end:12px;z-index:3;width:44px;height:44px;background:rgba(0,0,0,.6)}
  .side img.hero-img{aspect-ratio:4/3.2}}
@@ -540,7 +543,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-l],[
   else if(t.id==='replay'){$('film').classList.remove('gone');$('vid').currentTime=0;$('vid').play().catch(()=>{})}
   else if(t.id==='sx'){closeSide();renderDock()}else if(t.id==='addU')openAdd();else if(t.id==='csv')copy(csv(),'نُسخ الجدول — الصقه في Excel');
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideMod();closeSide()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('mod').classList.contains('on'))hideMod();else closeSide()}});
 $('mx').onclick=hideMod;$('mod').addEventListener('click',e=>{if(e.target.id==='mod')hideMod()});
 document.addEventListener('change',async e=>{const t=e.target;if(t.dataset.pr){const c=t.dataset.pr,v=num(t.value);if(num(U[c]?.price)===v)return;try{await db.doc('units/'+c).set({...(U[c]||{}),price:v});toast('حُفظ سعر '+c)}catch{toast('تعذر الحفظ')}}else if(t.id==='pf'){aPay.f=t.value;aPay()}});
 document.addEventListener('input',e=>{if(e.target.id==='iq'){aInv.q=e.target.value;clearTimeout(aInv.t);aInv.t=setTimeout(()=>{aInv();const i=$('iq');i.focus();i.setSelectionRange(i.value.length,i.value.length)},350)}});
@@ -703,6 +706,18 @@ function bookBlock(u){
 function sideBar(u){const ph=telOf();
   return `<div class="sbar">${u.status!=='sold'?`<button class="pill w" data-book="1">${T('احجز وحدتك','Book this unit')}</button>`:''}${ph?`<a class="pill" href="tel:${esc(ph)}">${ICALL}<span>${T('اتصل','Call')}</span></a>`:''}</div>`}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-book]'))return;const b=$('bookBox');if(!b)return;b.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{const i=b.querySelector('input[name=name]');if(i)i.focus({preventScroll:true})},450)});
+var waPend=null;
+function waAway(){if(waPend&&(document.hidden||!document.hasFocus()))waPend.away=true}
+function waBack(){if(!waPend||!waPend.away||document.hidden)return;const p=waPend;waPend=null;
+  if($('mod').classList.contains('on'))hideMod();if($('side').classList.contains('on'))closeSide();
+  try{if(typeof mode!=='undefined'&&mode!=='intro')setMode('intro')}catch(e){}
+  {const h=document.documentElement;h.style.scrollBehavior='auto';window.scrollTo(0,0);h.style.scrollBehavior=''}
+  let t=$('thx');if(!t){t=document.createElement('div');t.id='thx';t.className='thx';t.setAttribute('role','status');document.body.appendChild(t)}
+  const first=(p.name||'').split(/\s+/)[0];
+  t.innerHTML=`<i>✓</i><div><b>${esc(T('شكرًا لك'+(first?'، '+first:''),'Thank you'+(first?', '+first:'')))}</b><p>${esc(T('سيتواصل معك فريق المبيعات قريبًا بخصوص الوحدة '+p.code,'Our sales team will contact you soon about unit '+p.code+'.'))}</p></div><button aria-label="${T('إغلاق','Close')}">×</button>`;
+  t.querySelector('button').onclick=()=>t.classList.remove('on');
+  requestAnimationFrame(()=>t.classList.add('on'));clearTimeout(waBack.h);waBack.h=setTimeout(()=>t.classList.remove('on'),7000)}
+document.addEventListener('visibilitychange',()=>{waAway();waBack()});addEventListener('blur',waAway);addEventListener('focus',waBack);addEventListener('pageshow',waBack);
 document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('bookf'))return;e.preventDefault();
   const u=units().find(x=>x.code===f.dataset.unit);if(!u)return;const name=f.name.value.trim(),phone=f.phone.value.trim(),msg=f.querySelector('.bmsg');
   if(!name){msg.textContent=T('اكتب اسمك أولًا.','Please enter your name.');f.name.focus();return}
@@ -710,13 +725,12 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.clas
   const text=LANG==='en'?`Hello, I would like to book ${u.kind==='shop'?'shop':'flat'} ${u.code} (${tr(title(u))}) at EVARA Residences, Al Maabilah${price?' — price '+price:''}.\nName: ${name}${phone?'\nPhone: '+phone:''}`
     :`مرحبًا، أرغب بحجز ${kindName(u)} رقم ${u.code} (${title(u)}) في إيڤارا ريزيدنس — المعبيلة${price?' — السعر '+price:''}.\nالاسم: ${name}${phone?'\nالهاتف: '+phone:''}`;
   const w=waTo(text);
-  if(w){window.open(w,'_blank','noopener');msg.textContent=T('فتحنا لك واتساب برسالة جاهزة. اضغط إرسال لإتمام طلبك.','WhatsApp is open with your message ready. Tap send to complete your request.')}
+  if(w){waPend={code:u.code,name,away:false,t:Date.now()};window.open(w,'_blank','noopener');msg.textContent=T('فتحنا لك واتساب برسالة جاهزة. اضغط إرسال لإتمام طلبك.','WhatsApp is open with your message ready. Tap send to complete your request.')}
   else if(telOf()){location.href='tel:'+telOf()}else msg.textContent=T('تواصل معنا من قسم "احجز زيارتك".','Please contact us from the Contact section.')});
 {const _ou=openUnit;openUnit=function(c){_ou(c);const s=$('side');if(!s.classList.contains('on'))return;const u=units().find(x=>x.code===c);const b=s.querySelector('.b');
    if(u&&b&&!b.querySelector('.book')){b.insertAdjacentHTML('beforeend',bookBlock(u));s.insertAdjacentHTML('beforeend',sideBar(u))}
    s.scrollTop=0;if(matchMedia('(max-width:760px)').matches)document.documentElement.classList.add('sheet')};
  const _cs=closeSide;closeSide=function(){_cs();document.documentElement.classList.remove('sheet')};}
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('side').classList.contains('on')&&!$('mod').classList.contains('on'))closeSide()});
 
 }
 </script>
