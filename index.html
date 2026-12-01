@@ -145,6 +145,25 @@ td input{margin:0;min-height:38px;padding:5px 8px}
 @media(min-width:761px){#exp.so .dock{inset-inline-start:420px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+
+/* ---------- v3b: booking inside the flat panel, phone sheet ---------- */
+.book{margin-top:18px;padding:16px;border:1px solid rgba(255,184,107,.35);border-radius:16px;background:rgba(255,184,107,.06)}
+.book h4{margin:0 0 6px;font:700 19px Alexandria;display:flex;align-items:baseline;gap:8px}
+.book p{margin:0;font-size:14px}
+.bookf{display:grid;gap:10px;margin-top:12px}
+.bookf label{display:grid;gap:5px;font-size:13px;color:var(--mut)}
+.bookf input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b0e16;color:var(--ink);padding:10px 12px;font:inherit;font-size:16px;width:100%}
+.bookf .bmsg{color:#8fe0b2;font-weight:600;min-height:0}
+.bookf .bmsg:empty{display:none}
+.alts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sbar{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(12,15,23,0),rgba(12,15,23,.97) 26%);z-index:2}
+.sbar .pill{flex:1;min-height:50px}
+.sbar a.pill{flex:0 0 auto}
+.sbar svg{width:18px;height:18px}
+html.sheet,html.sheet body{overflow:hidden}
+@media(max-width:760px){.side{position:fixed!important;inset:0!important;max-height:none!important;width:auto!important;border-radius:0!important;z-index:60;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0c0f17!important}
+ .side .x{position:fixed;top:calc(12px + env(safe-area-inset-top));inset-inline-end:12px;z-index:3;width:44px;height:44px;background:rgba(0,0,0,.6)}
+ .side img.hero-img{aspect-ratio:4/3.2}}
 /* ---------- v3: top bar, quick contact, key facts, model cards, FAQ ---------- */
 section[id]{scroll-margin-top:72px}
 .langsw{transition:opacity .3s}
@@ -282,7 +301,6 @@ body:has(#mod.on) .fab,body:has(#side.on) .fab{opacity:0!important;pointer-event
     <figure class="lv wide3" data-gal="RF" data-i="2"><em class="cnt" data-catn="roof"></em><img data-rf="RF-03_lounge_pergola" src="assets/u/RFN/RF-03_lounge_pergola.jpg" alt="حديقة السطح" loading="lazy"><figcaption><b>حديقة السطح</b><span>برجولتا جلسة وطعام، عشب وأشجار زيتون — 5 صور</span></figcaption></figure>
     <figure class="lv" data-cat="bath" data-first="401-33_bath01_east" style="grid-column:1/-1"><em class="cnt" data-catn="bath"></em><img src="assets/u/401/401-33_bath01_east.jpg?v=6" alt="الحمام" loading="lazy"><figcaption><b>الحمامات</b><span>تصميم موحد لكل الحمامات</span></figcaption></figure>
   </div>
-  <p class="note" style="margin-top:14px">الصور الداخلية تصورات من نموذج التصميم المعتمد للدور الرابع، والتصميم نفسه يتكرر في بقية الأدوار. قد تختلف بعض التفاصيل عند التسليم النهائي.</p>
 </div></section>
 
 <section class="band" id="gallery"><div class="in">
@@ -448,9 +466,9 @@ function openUnit(code){
    <div class="b"><span class="mut lat" style="font-size:12px">${esc(kindName(u))} ${esc(u.code)} · ${esc(LV(u.floor))}</span><h3 style="font-size:24px;margin:4px 0 8px">${esc(title(u))}</h3><span class="tag t-${u.status}">${ST[u.status]}</span>
    ${u.kind==='shop'?`<div class="spec"><div><span>المساحة</span><b>${area(u)?area(u).toFixed(2)+' م²':'—'}</b></div><div><span>الدور</span><b>${esc(LV(u.floor))}</b></div><div><span>الواجهة</span><b>${(SHOPS.find(x=>x.code===u.code)||{}).n>=6?'على المواقف والشارع الرئيسي':'على الشارع الشرقي'}</b></div><div><span>السعر</span><b>${esc(priceTxt(u))}</b></div></div>`:`<div class="spec"><div><span>المساحة</span><b>${area(u)?area(u).toFixed(2)+' م²':'—'}</b></div><div><span>الشرفات</span><b>${m?m.bal.toFixed(2)+' م²':'—'}</b></div><div><span>الغرف</span><b>${esc(bedTxt(u))}</b></div><div><span>الحمامات</span><b>${m?m.bath+' + دورة مياه':'—'}</b></div><div><span>الدور</span><b>${esc(LV(u.floor))}</b></div><div><span>السعر</span><b>${esc(priceTxt(u))}</b></div></div>`}
    ${u.note?`<p class="mut">${esc(u.note)}</p>`:''}
-   <div class="row">${u.status!=='sold'?`<a class="pill w" style="flex:1" href="${esc(wa(msg))}">احجز اتصالًا</a>`:''}${mdl(u)?`<button class="pill" data-full="${esc(u.code)}">المخطط والمساحات</button>`:''}</div>
+   ${mdl(u)?`<div class="row"><button class="pill" style="flex:1" data-full="${esc(u.code)}">المخطط والمساحات</button></div>`:''}
    ${admin?`<button class="pill sm" style="margin-top:10px" data-sell="${esc(u.code)}">${S[u.code]?'تعديل البيع':'تسجيل حجز / بيع'}</button>`:''}
-   <div class="thumbs">${mdl(u)?`<img src="${img(u)}" alt="المخطط" data-full="${esc(u.code)}">`:''}${galOf(u).slice(1,mdl(u)?3:4).map((g,i)=>`<img src="${gsrc(g,1)}" alt="${esc(LANG==='en'?g.en:g.ar)}" data-gal="${esc(u.code)}" data-i="${i+1}" loading="lazy">`).join('')}</div><p class="note" style="margin-top:10px">${u.kind==='shop'?'المحل يُسلَّم مشطّبًا وغير مؤثث.':u.floor!=='4'&&mdl(u)?'الصور من الشقة المماثلة في الدور الرابع، والتصميم نفسه في هذا الدور.':'الصور تصور من نموذج التصميم المعتمد.'}</p></div>`;
+   <div class="thumbs">${mdl(u)?`<img src="${img(u)}" alt="المخطط" data-full="${esc(u.code)}">`:''}${galOf(u).slice(1,mdl(u)?3:4).map((g,i)=>`<img src="${gsrc(g,1)}" alt="${esc(LANG==='en'?g.en:g.ar)}" data-gal="${esc(u.code)}" data-i="${i+1}" loading="lazy">`).join('')}</div>${u.kind==='shop'?'<p class="note" style="margin-top:10px">المحل يُسلَّم مشطّبًا وغير مؤثث.</p>':''}</div>`;
   $('side').classList.add('on');$('exp').classList.add('so');renderDock();
   markSel();
 }
@@ -663,7 +681,6 @@ function renderFaq(){const el=$('faqL');if(!el)return;const one=MODELS.filter(m=
     [T('متى التسليم المتوقع؟','When is the expected handover?'),CFG.handover?T(`التسليم المتوقع ${CFG.handover}.`,`The expected handover is ${hand(CFG.handover)}.`):T('يُعلن موعد التسليم قريبًا.','The handover date will be announced soon.')],
     [T('ما المرافق المتوفرة للسكان؟','What facilities do residents get?'),T('لوبي بطابع فندقي، ونادي رياضي ومسبح في الدور الأرضي، وحديقة على السطح فيها برجولتان للجلسة والطعام، ومواقف أمام المبنى.','A hotel-style lobby, a gym and a pool on the ground floor, a roof garden with lounge and dining pergolas, and parking in front of the building.')],
     [T('ما خطة الدفع؟','What is the payment plan?'),T('تواصل مع فريق المبيعات لمعرفة خطة الدفع وتفاصيل الحجز.','Contact the sales team for the payment plan and booking details.')],
-    [T('هل الصور مطابقة للتسليم النهائي؟','Do the images match the final handover?'),T('الصور الداخلية تصورات من نموذج التصميم المعتمد للدور الرابع، والتصميم نفسه يتكرر في بقية الأدوار. قد تختلف بعض التفاصيل والتشطيبات عند التسليم.','Interior images are visualisations of the approved design for the fourth floor, and the same design repeats on the other floors. Some details and finishes may differ at handover.')],
     [T('كيف أحجز معاينة أو وحدة؟','How do I book a viewing or a unit?'),T('راسلنا على واتساب أو اتصل بفريق المبيعات، ونرتب لك موعدًا ونجاوب على أسئلتك.','Message us on WhatsApp or call the sales team, and we will arrange an appointment and answer your questions.')]];
   const w=waLink('مرحبًا، أرغب بمعرفة تفاصيل مشروع إيڤارا ريزيدنس');
   el.innerHTML=Q.map(([q,a],i)=>`<details${(was.length?was[i]:i===0)?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')+`<div class="row" style="margin-top:20px"><a class="pill w" href="${esc(w.href)}"${w.ext?' target="_blank" rel="noopener"':''}>${T('اسأل فريق المبيعات على واتساب','Ask the sales team on WhatsApp')}</a></div>`}
@@ -673,6 +690,33 @@ function renderV3(){renderNav();renderFab();renderFacts();renderFaq();renderCatC
  const _sl=setLang;setLang=function(l){_sl(l);renderV3();renderModels()};}
 new IntersectionObserver(es=>{for(const en of es)document.body.classList.toggle('navon',!en.isIntersecting)},{rootMargin:'-65% 0px 0px 0px'}).observe($('exp'));
 renderV3();renderModels();
+/* ================= v3b: book your unit from the flat panel; full-screen flat sheet on phones ================= */
+const waTo=t=>{const n=String(CFG.whatsapp||'').replace(/\D/g,'');return n?'https://wa.me/'+n+'?text='+encodeURIComponent(t):''};
+const telOf=()=>String(CFG.phone||'').replace(/[^\d+]/g,'');
+function bookBlock(u){
+  if(u.status==='sold'){const alt=units().filter(x=>x.kind===u.kind&&(u.model?x.model===u.model:true)&&x.status==='available'&&x.code!==u.code).slice(0,8);
+    return `<div class="book"><h4>${T('هذه الوحدة مباعة','This unit is sold')}</h4>${alt.length?`<p class="mut">${T('وحدات مماثلة متاحة الآن:','Similar units available now:')}</p><div class="alts">${alt.map(x=>`<button class="pill sm" data-u="${esc(x.code)}">${esc(x.code)}</button>`).join('')}</div>`:''}</div>`}
+  const rs=u.status==='reserved';
+  return `<div class="book" id="bookBox"><h4>${T('احجز وحدتك','Book your unit')} <span class="lat">${esc(u.code)}</span></h4>
+  <p class="mut">${rs?T('هذه الوحدة محجوزة حاليًا. أرسل طلبك ونبلغك إذا صارت متاحة.','This unit is currently reserved. Send your request and we will tell you if it becomes available.'):T('اكتب اسمك ورقمك، ويوصل طلبك لفريق المبيعات على واتساب مع رقم الوحدة وسعرها.','Enter your name and number. Your request reaches the sales team on WhatsApp with the unit number and price.')}</p>
+  <form class="bookf" data-unit="${esc(u.code)}" novalidate><label>${T('الاسم','Name')}<input name="name" required autocomplete="name"></label><label>${T('رقم الهاتف','Phone number')}<input name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="+968"></label><button class="pill w" type="submit">${T('أرسل طلب الحجز','Send booking request')}</button><p class="bmsg" role="status"></p></form></div>`}
+function sideBar(u){const ph=telOf();
+  return `<div class="sbar">${u.status!=='sold'?`<button class="pill w" data-book="1">${T('احجز وحدتك','Book this unit')}</button>`:''}${ph?`<a class="pill" href="tel:${esc(ph)}">${ICALL}<span>${T('اتصل','Call')}</span></a>`:''}</div>`}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-book]'))return;const b=$('bookBox');if(!b)return;b.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{const i=b.querySelector('input[name=name]');if(i)i.focus({preventScroll:true})},450)});
+document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('bookf'))return;e.preventDefault();
+  const u=units().find(x=>x.code===f.dataset.unit);if(!u)return;const name=f.name.value.trim(),phone=f.phone.value.trim(),msg=f.querySelector('.bmsg');
+  if(!name){msg.textContent=T('اكتب اسمك أولًا.','Please enter your name.');f.name.focus();return}
+  const price=num(u.price)>0?(LANG==='en'?num(u.price).toLocaleString('en-US')+' OMR':omr(u.price)):'';
+  const text=LANG==='en'?`Hello, I would like to book ${u.kind==='shop'?'shop':'flat'} ${u.code} (${tr(title(u))}) at EVARA Residences, Al Maabilah${price?' — price '+price:''}.\nName: ${name}${phone?'\nPhone: '+phone:''}`
+    :`مرحبًا، أرغب بحجز ${kindName(u)} رقم ${u.code} (${title(u)}) في إيڤارا ريزيدنس — المعبيلة${price?' — السعر '+price:''}.\nالاسم: ${name}${phone?'\nالهاتف: '+phone:''}`;
+  const w=waTo(text);
+  if(w){window.open(w,'_blank','noopener');msg.textContent=T('فتحنا لك واتساب برسالة جاهزة. اضغط إرسال لإتمام طلبك.','WhatsApp is open with your message ready. Tap send to complete your request.')}
+  else if(telOf()){location.href='tel:'+telOf()}else msg.textContent=T('تواصل معنا من قسم "احجز زيارتك".','Please contact us from the Contact section.')});
+{const _ou=openUnit;openUnit=function(c){_ou(c);const s=$('side');if(!s.classList.contains('on'))return;const u=units().find(x=>x.code===c);const b=s.querySelector('.b');
+   if(u&&b&&!b.querySelector('.book')){b.insertAdjacentHTML('beforeend',bookBlock(u));s.insertAdjacentHTML('beforeend',sideBar(u))}
+   s.scrollTop=0;if(matchMedia('(max-width:760px)').matches)document.documentElement.classList.add('sheet')};
+ const _cs=closeSide;closeSide=function(){_cs();document.documentElement.classList.remove('sheet')};}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('side').classList.contains('on')&&!$('mod').classList.contains('on'))closeSide()});
 
 }
 </script>
