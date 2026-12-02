@@ -281,8 +281,9 @@ html[lang=en] body{font-family:Jost,'IBM Plex Sans Arabic',sans-serif;font-size:
 .band>.in>h2::before,.bhead h2::before{content:'';display:block;width:132px;height:22px;margin-bottom:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 22'%3E%3Cpath d='M2 13.5H50M82 13.5H130' stroke='%23C9A66B' stroke-width='1' opacity='.8'/%3E%3Cg opacity='1'%3E%3Cg fill='%23C9A66B'%3E%3Ccircle cx='65.86' cy='2.62' r='1.42'/%3E%3Ccircle cx='63.40' cy='6.02' r='1.42'/%3E%3Ccircle cx='68.31' cy='6.02' r='1.42'/%3E%3C/g%3E%3Cpath d='M59.20 9.74L66.00 20.32L72.80 9.74' fill='none' stroke='%23C9A66B' stroke-width='1.50' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E") no-repeat 0 50%/contain}
 .logo{display:inline-flex;align-items:center;gap:.5em;direction:ltr;color:var(--ivory);line-height:1}
 .logo .lg{height:2.75em;width:8.81em;display:block}
-.brand{font-size:21px}.brand .logo{filter:drop-shadow(0 1px 8px rgba(10,16,26,.55))}.nbrand{font-size:18px;display:inline-flex}
-.hero h1::before,#film h1::before{content:'';display:block;width:.4em;height:.52em;margin-bottom:.14em;background:url(assets/evara-mark.svg) no-repeat 50% 100%/contain}
+.brand{font-size:26px}.brand .logo{filter:drop-shadow(0 1px 8px rgba(10,16,26,.6))}
+#film .flogo{position:absolute;z-index:2;top:clamp(18px,3.2vw,44px);inset-inline-start:clamp(20px,4.2vw,64px);animation:rise 1.6s .1s both;pointer-events:none}
+#film .flogo .logo{font-size:clamp(25px,3vw,44px);filter:drop-shadow(0 2px 14px rgba(10,16,26,.65))}.nbrand{font-size:18px;display:inline-flex}
 html[lang=en] .hero h1,html[lang=en] #film h1{letter-spacing:.14em;font-weight:400}
 .pill.w{background:linear-gradient(180deg,#d8b97f,#c29e62);color:#142030;border-color:#c9a66b}
 .pill.w:hover{background:linear-gradient(180deg,#e3c78f,#ccaa6e)}
@@ -330,13 +331,14 @@ footer{border-top-color:rgba(201,166,107,.3)}
 html.sheet .staffbar{display:none}
 @media(min-width:761px){.staffbar{top:76px;bottom:auto}}
 .top{background:linear-gradient(180deg,rgba(13,21,32,.6),rgba(13,21,32,0))}
-@media(max-width:760px){.staffbar{inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));justify-content:space-between}body.navon .staffbar{bottom:calc(80px + env(safe-area-inset-bottom))}}
+@media(max-width:760px){#film .flogo{top:76px}
+.staffbar{inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));justify-content:space-between}body.navon .staffbar{bottom:calc(80px + env(safe-area-inset-bottom))}}
 @media(max-width:960px){.nlinks{background:rgba(20,31,46,.98)}}
 @media(max-width:760px){body.intro #vExt::after{background:linear-gradient(0deg,rgba(15,23,34,.95) 30%,transparent 62%)}
  .hero{background:linear-gradient(180deg,transparent,rgba(15,23,34,.92) 42%)}
  .fab{background:rgba(20,31,46,.96)}
  .side{background:#172231!important}.side .x{background:rgba(13,21,32,.7)}
- .brand{font-size:19px}}
+ .brand{font-size:21px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
@@ -389,6 +391,7 @@ html.sheet .staffbar{display:none}
   <div class="scard hidden-ui" id="scard"></div>
     <div id="film">
     <video id="vid" autoplay muted loop playsinline poster="assets/film-poster.jpg"></video>
+    <div class="flogo" role="img" aria-label="إيڤارا — EVARA by ENBAR Real Estate"><span class="logo"><svg class="lg"><use href="#evLogo"/></svg></span></div>
     <div class="fx"><h1>إيڤارا</h1><p>حياة فوق المعبيلة. من الغروب إلى أضواء الليل، من صالتك إلى السطح الأخضر.</p>
       <div class="row"><button class="pill w" id="enter">ادخل إلى المبنى</button><a class="pill" href="#models">النماذج</a></div></div>
   </div>
