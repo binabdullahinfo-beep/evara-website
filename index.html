@@ -583,7 +583,19 @@ if(REF){try{const k='evRefOpen_'+REF;if(!localStorage.getItem(k)){localStorage.s
   fetch('https://emcbojzwilkuphkvocxc.supabase.co/rest/v1/rpc/log_visit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_sTh1feSrb9kfvmeJZhr1aA_QqbHETj0',Authorization:'Bearer sb_publishable_sTh1feSrb9kfvmeJZhr1aA_QqbHETj0'},
     body:JSON.stringify({p_vid:vid,p_ref:REF||null,p_mobile:mob,p_lang:LANG,p_src:src||null})}).then(r=>{if(r.ok)localStorage.setItem('evVisitDay',day)}).catch(()=>{})}catch(e){}})();
 const refLine=(c=REF)=>c?(typeof LANG!=='undefined'&&LANG==='en'?'\nAgent code: ':'\nرمز الوسيط: ')+c:'';
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="https://wa.me"],a[href^="tel:"]');if(!a||!REF||a.closest('#admin'))return;logLead({kind:a.href.startsWith('tel:')?'call':'whatsapp'})},true);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="https://wa.me"],a[href^="tel:"]');if(!a||!REF||a.closest('#admin'))return;
+  if(a.href.startsWith('tel:')){e.preventDefault();e.stopPropagation();callGate(a.href);return}
+  logLead({kind:'whatsapp'})},true);
+/* visitors who came from a broker link must leave name + mobile before the call starts (direct visitors call straight away) */
+function callGate(href){const num=decodeURIComponent(href.replace(/^tel:/,''));let k={};try{k=JSON.parse(localStorage.getItem('evCaller')||'{}')}catch(e){}
+  $('mbody').innerHTML=`<div dir="${LANG==='en'?'ltr':'rtl'}" style="max-width:420px;margin:0 auto"><h2 style="margin:0 0 8px">${T('قبل الاتصال','Before you call')}</h2><p class="mut" style="margin:0">${T('اكتب اسمك ورقم جوالك ليعرف فريق المبيعات من يتصل ويتابع طلبك.','Enter your name and mobile number so our sales team knows who is calling and can follow up.')}</p>
+  <form class="bookf" id="callF" novalidate><label>${T('الاسم','Name')}<input name="name" required autocomplete="name" maxlength="80" value="${esc(k.n||'')}"></label><label>${T('رقم الجوال','Mobile number')}<input name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="+968" maxlength="20" value="${esc(k.p||'')}"></label><p id="callMsg" style="min-height:1.2em;margin:0;font-size:13px;color:#f0a8a8"></p><button class="pill w" type="submit">${ICALL}<span>${T('اتصل الآن','Call now')}</span></button><p class="mut" style="margin:4px 0 0;font-size:13px">${T('رقم المبيعات:','Sales number:')} <b dir="ltr">${esc(num)}</b></p></form></div>`;
+  showMod();setTimeout(()=>{const f=$('callF');if(f)(f.name.value?f.phone:f.name).focus()},60);
+  $('callF').onsubmit=ev=>{ev.preventDefault();const f=ev.target,n=f.name.value.trim(),p=f.phone.value.trim(),pd=p.replace(/\D/g,'').replace(/^(00)?968/,'');
+    if(n.length<2){$('callMsg').textContent=T('اكتب اسمك.','Please enter your name.');f.name.focus();return}
+    if(pd.length<8||pd.length>15){$('callMsg').textContent=T('اكتب رقم جوال صحيح.','Please enter a valid mobile number.');f.phone.focus();return}
+    try{localStorage.setItem('evCaller',JSON.stringify({n,p}))}catch(e){}
+    logLead({kind:'call',name:n,phone:p});hideMod();location.href=href}}
 function wa(t){t=tr(t)+refLine();const n=String(CFG.whatsapp||'').replace(/\D/g,'');return n?'https://wa.me/'+n+'?text='+encodeURIComponent(t):'#contact'}
 
 /* ================= explorer (photoreal) ================= */
@@ -1114,7 +1126,7 @@ async function aVis(){const el=$('tab-vis');el.innerHTML='<div class="card"><p c
 document.addEventListener('click',e=>{if(e.target.id==='visRef')aVis()});
 /* ================= brokers & leads (staff office) ================= */
 var BRK=[],LEADS=[],brkF={b:'',k:''},brkLoaded=false;
-const KIND={open:'فتح الرابط',booking:'طلب حجز',whatsapp:'ضغط واتساب',call:'ضغط اتصال'},LST={new:'جديد',contacted:'تم التواصل',done:'مكتمل',spam:'غير جاد'};
+const KIND={open:'فتح الرابط',booking:'طلب حجز',whatsapp:'ضغط واتساب',call:'طلب اتصال'},LST={new:'جديد',contacted:'تم التواصل',done:'مكتمل',spam:'غير جاد'};
 const refUrl=c=>'https://evara-residences.com/?ref='+encodeURIComponent(c);
 const pnorm=v=>String(v||'').replace(/\D/g,'').replace(/^(00)?968/,'');
 function guessBroker(unit,phone){const pn=pnorm(phone);const l=LEADS.filter(x=>x.broker&&((pn.length>=7&&x.phone_norm===pn)||(x.kind==='booking'&&x.unit===unit)));return l.length?l[l.length-1].broker:''}
