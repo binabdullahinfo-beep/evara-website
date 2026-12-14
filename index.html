@@ -402,7 +402,7 @@ html[lang=en] .hero .tagl{font-family:Jost,sans-serif;letter-spacing:.02em}
     <h1 id="pName">إيڤارا</h1>
     <p class="tagl">رفاهية تُرى، وقيمة تنمو مع الوقت</p><p>شقق أنيقة بغرفة وغرفتين، ومحلات تجارية، ومسبح داخلي ونادٍ رياضي وحديقة على السطح — بجوار مدينة السلطان هيثم مباشرةً. اختر دورًا وادخل إلى شقتك.</p>
     <div class="row"><button class="pill w" id="pick">اختر وحدتك</button><button class="pill" id="replay">شاهد الفيلم</button></div>
-    <div class="stats"><div><b>54</b><span>شقة على 9 أدوار</span></div><div><b id="sAv">—</b><span>متاحة الآن</span></div><div><b class="lat">57–98.5 m²</b><span>مساحات الشقق</span></div></div>
+    <div class="stats"><div><b>54</b><span>شقة على 9 أدوار</span></div><div><b id="sAv">—</b><span>متاحة الآن</span></div><div><b class="lat">57–98.5 م²</b><span>مساحات الشقق</span></div></div>
   </div>
   <div class="lvlname hidden-ui" id="lvl"><span class="mut" id="lvlSub"></span><b id="lvlT"></b></div>
   <div class="dock hidden-ui" id="dock" aria-label="قائمة الوحدات"></div>
@@ -630,7 +630,7 @@ function showTip(u,e){const t=$('tip');t.innerHTML=`<img src="${photo(u)}" alt="
 
 function bandTip(e){const t=e.target.closest('.fband');const b=$('btip');if(!t){b.style.opacity=0;return}const l=t.dataset.lv,n=units().filter(u=>u.floor===l).length,av=avOf(l);
   b.innerHTML=`<b>${esc(LV(l))}</b>${l==='G'?'محلات تجارية ولوبي':(loaded?av+' من '+n+' متاحة':n+' شقق')}`;const r=$('exp').getBoundingClientRect();b.style.left=(e.clientX-r.left+16)+'px';b.style.top=(e.clientY-r.top-18)+'px';b.style.opacity=1}
-function renderRail(){const us=units();$('rail').innerHTML=LEVELS.map(l=>{const av=us.some(u=>u.floor===l&&u.status==='available');return `<button data-lv="${l}" aria-pressed="${l===level}" aria-label="${LV(l)}">${l==='G'?'G':l==='PH'?'PH':'L'+l}${av&&loaded?'<i></i>':''}</button>`}).join('')}
+function renderRail(){const us=units();$('rail').innerHTML=LEVELS.map(l=>{const av=us.some(u=>u.floor===l&&u.status==='available');return `<button data-lv="${l}" aria-pressed="${l===level}" aria-label="${LV(l)}">${LANG==='en'?(l==='G'?'G':l==='PH'?'PH':'L'+l):(l==='G'?'أرضي':l==='PH'?'<small style="font-size:10px">بنتهاوس</small>':l)}${av&&loaded?'<i></i>':''}</button>`}).join('')}
 function renderLevel(){if(!level)return;const us=units().filter(u=>u.floor===level),av=us.filter(u=>u.status==='available').length;
   $('lvlT').textContent=LV(level);$('lvlSub').textContent=us.length?(loaded?`${av} من ${us.length} متاحة`:`${us.length} وحدات`):'تُعلن وحداته قريبًا'}
 function renderDock(){let list=[];if(mode==='homes'&&level)list=units().filter(u=>u.floor===level);else if(mode==='street')list=units().filter(u=>u.floor==='G');else if(mode==='ph')list=units().filter(u=>u.floor==='PH');
@@ -887,7 +887,7 @@ function renderFaq(){const el=$('faqL');if(!el)return;const one=MODELS.filter(m=
 function renderV3(){renderNav();renderFab();renderFacts();renderFaq();renderCatCounts()}
 {const _refresh=refresh;refresh=function(){_refresh();renderFacts();renderFaq()};
  const _rc=renderContact;renderContact=function(){_rc();renderNav();renderFab();renderFacts();renderFaq()};
- const _sl=setLang;setLang=function(l){_sl(l);renderV3();renderModels();if(selUnit&&$('side').classList.contains('on')){const f=$('side').querySelector('.bookf'),keep=f?{name:f.name.value,phone:f.phone.value,ref:f.ref?f.ref.value:'',plan:(f.querySelector('[name=plan]:checked')||{}).value}:null;openUnit(selUnit);const g=$('side').querySelector('.bookf');if(keep&&g){g.name.value=keep.name;g.phone.value=keep.phone;if(g.ref)g.ref.value=keep.ref;const r=keep.plan&&g.querySelector('[name=plan][value='+keep.plan+']');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}}if($('mod').classList.contains('on')&&openGal.L&&$('mbody').querySelector('.gv'))openGal(openGal.c,openGal.i)};}
+ const _sl=setLang;setLang=function(l){_sl(l);renderV3();renderModels();try{renderRail()}catch(e){}if(selUnit&&$('side').classList.contains('on')){const f=$('side').querySelector('.bookf'),keep=f?{name:f.name.value,phone:f.phone.value,ref:f.ref?f.ref.value:'',plan:(f.querySelector('[name=plan]:checked')||{}).value}:null;openUnit(selUnit);const g=$('side').querySelector('.bookf');if(keep&&g){g.name.value=keep.name;g.phone.value=keep.phone;if(g.ref)g.ref.value=keep.ref;const r=keep.plan&&g.querySelector('[name=plan][value='+keep.plan+']');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}}if($('mod').classList.contains('on')&&openGal.L&&$('mbody').querySelector('.gv'))openGal(openGal.c,openGal.i)};}
 new IntersectionObserver(es=>{for(const en of es)document.body.classList.toggle('navon',!en.isIntersecting)},{rootMargin:'-65% 0px 0px 0px'}).observe($('exp'));
 renderV3();renderModels();
 /* ================= v3b: book your unit from the flat panel; full-screen flat sheet on phones ================= */
