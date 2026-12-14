@@ -457,9 +457,9 @@ html[lang=en] .hero .tagl{font-family:Jost,sans-serif;letter-spacing:.02em}
   <p class="mut" style="margin-top:10px">صالات تطل على الجبال وأضواء المدينة، وغرف هادئة، ولوبي بطابع فندقي، ومسبح ونادٍ رياضي، وحديقة على السطح لأمسيات العائلة.</p>
   <div class="life">
     <figure class="lv big" data-cat="living" data-first="401-01_living_from_entrance"><em class="cnt" data-catn="living"></em><img src="assets/u/401/401-01_living_from_entrance.jpg?v=6" alt="الصالة" loading="lazy"><figcaption><b>الصالة</b><span>صالات كل النماذج</span></figcaption></figure>
-    <figure class="lv" data-cat="lobby" data-first="GF-31_lobby_to_lifts"><em class="cnt" data-catn="lobby"></em><img src="assets/u/GF/GF-31_lobby_to_lifts.jpg?v=8" alt="اللوبي" loading="lazy"><figcaption><b>اللوبي</b><span>مدخل بطابع فندقي</span></figcaption></figure>
-    <figure class="lv" data-cat="pool" data-first="GF-50_pool_from_gym"><em class="cnt" data-catn="pool"></em><img src="assets/u/GF/GF-50_pool_from_gym.jpg?v=8" alt="المسبح" loading="lazy"><figcaption><b>المسبح الداخلي</b><span>ملاذ من الراحة للسكان</span></figcaption></figure>
-    <figure class="lv" data-cat="gym" data-first="GF-40_gym_from_pool"><em class="cnt" data-catn="gym"></em><img src="assets/u/GF/GF-40_gym_from_pool.jpg?v=8" alt="النادي الرياضي" loading="lazy"><figcaption><b>النادي الرياضي</b><span>مجهز بأحدث المعدات</span></figcaption></figure>
+    <figure class="lv" data-cat="lobby" data-first="GF-31_lobby_to_lifts"><em class="cnt" data-catn="lobby"></em><img src="assets/u/GF/GF-31_lobby_to_lifts.jpg?v=9" alt="اللوبي" loading="lazy"><figcaption><b>اللوبي</b><span>مدخل بطابع فندقي</span></figcaption></figure>
+    <figure class="lv" data-cat="pool" data-first="GF-50_pool_from_gym"><em class="cnt" data-catn="pool"></em><img src="assets/u/GF/GF-50_pool_from_gym.jpg?v=9" alt="المسبح" loading="lazy"><figcaption><b>المسبح الداخلي</b><span>ملاذ من الراحة للسكان</span></figcaption></figure>
+    <figure class="lv" data-cat="gym" data-first="GF-40_gym_from_pool"><em class="cnt" data-catn="gym"></em><img src="assets/u/GF/GF-40_gym_from_pool.jpg?v=9" alt="النادي الرياضي" loading="lazy"><figcaption><b>النادي الرياضي</b><span>مجهز بأحدث المعدات</span></figcaption></figure>
     <figure class="lv" data-cat="bed" data-first="401-27_master_east"><em class="cnt" data-catn="bed"></em><img src="assets/u/401/401-27_master_east.jpg?v=6" alt="غرفة النوم" loading="lazy"><figcaption><b>غرفة النوم</b><span>هدوء وإضاءة دافئة</span></figcaption></figure>
     <figure class="lv" data-cat="kitchen" data-first="401-09_kitchen_counter"><em class="cnt" data-catn="kitchen"></em><img src="assets/u/401/401-09_kitchen_counter.jpg?v=6" alt="المطبخ" loading="lazy"><figcaption><b>المطبخ</b><span>خزائن زرقاء وخشب البلوط</span></figcaption></figure>
     <figure class="lv wide3" data-gal="RF" data-i="2"><em class="cnt" data-catn="roof"></em><img data-rf="RF-03_lounge_pergola" src="assets/u/RFN/RF-03_lounge_pergola.jpg" alt="حديقة السطح" loading="lazy"><figcaption><b>حديقة السطح</b><span>برجولتا جلسة وطعام، عشب وأشجار زيتون — 5 صور</span></figcaption></figure>
@@ -551,7 +551,7 @@ const rfK=()=>($("extImg").getAttribute("href")||"").includes("ext2-bh")?"RFN":"
 function applyRoofTime(){const k=rfK();const pi=$("phImg");if(pi)pi.src=`assets/u/${k}/RF-01_aerial.jpg`;document.querySelectorAll("[data-rf]").forEach(e=>{e.src=`assets/u/${k}/${e.dataset.rf}.jpg`})}
 const galKey=u=>u.kind==='shop'?'GF':mdl(u)?'40'+mdl(u).n:null;
 const galOf=u=>{const k=galKey(u);if(!k)return [];let L=GAL[k];if(u.kind==='shop'){const n=String(u.shopN||0).padStart(2,'0');L=L.filter(x=>x[0].includes('shop'+n+'_'))}return L.map(x=>({k,f:x[0],ar:x[1],en:x[2]}))};
-const PHV=new Set(['401','402','403','404','405','406','GF']);const gsrc=(g,t)=>`assets/u/${g.k}/${t?'t_':''}${g.f}.jpg${PHV.has(g.k)?'?v='+(g.k==='401'?'6':g.k==='GF'?'8':'5'):''}`;
+const PHV=new Set(['401','402','403','404','405','406','GF']);const gsrc=(g,t)=>`assets/u/${g.k}/${t?'t_':''}${g.f}.jpg${PHV.has(g.k)?'?v='+(g.k==='401'?'6':g.k==='GF'?'9':'5'):''}`;
 function units(){const out=base.map(b=>({...(U[b.code]||{}),...b}));
   for(const [c,d] of Object.entries(U))if(d.custom)out.push({...d,code:c});
   for(const u of out){const hx=!!u.hold_until&&Date.parse(u.hold_until)<=Date.now();u.status=loaded?(['reserved','sold'].includes(u.status)&&!(hx&&u.status==='reserved')?u.status:'available'):'unknown';u.held=u.status==='reserved'&&!!u.hold_until&&!hx}return out}
@@ -562,7 +562,7 @@ const bedTxt=u=>{const m=mdl(u);const b=m?m.beds:num(u.beds);return u.kind==='sh
 const priceTxt=u=>u.status==='sold'?'تم البيع':num(u.price)>0?omr(u.price):'السعر عند الطلب';
 const title=u=>{const m=mdl(u);return m?(m.beds===2?'شقة غرفتين':'شقة غرفة')+' — نموذج '+m.n:u.kind==='shop'&&u.shopN?'محل تجاري '+u.shopN:kindName(u)};
 const img=u=>{const m=mdl(u);return m?`assets/plan-0${m.n}.jpg`:'assets/ext2-01.jpg'};
-const photo=u=>{if(u.kind==='ph')return 'assets/u/RF/RF-02_lawn_olive_trees.jpg';const L=galOf(u);return L.length?gsrc(L[0]):'assets/u/GF/GF-30_entry_to_lobby.jpg?v=8'};
+const photo=u=>{if(u.kind==='ph')return 'assets/u/RF/RF-02_lawn_olive_trees.jpg';const L=galOf(u);return L.length?gsrc(L[0]):'assets/u/GF/GF-30_entry_to_lobby.jpg?v=9'};
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
 /* ===== broker referral links: ?ref=CODE — first broker wins, never expires ===== */
 const REF=(()=>{const K='evRef',ok=v=>(v=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'')).length>=2&&v.length<=12?v:'';
@@ -615,7 +615,7 @@ function setMode(m,lv){
   closeSide();$('btip').style.opacity=0;
   {const c=$('scard');c.classList.toggle('hidden-ui',m!=='roof'&&m!=='street'&&m!=='ph');
    if(m!=='street'){delete c.dataset.gal;delete c.dataset.i}if(m==='roof'){delete c.dataset.film;delete c.dataset.zoom;c.dataset.gal='RF';c.dataset.i='1';c.innerHTML='<img data-rf="t_RF-02_lawn_olive_trees" src="assets/u/'+rfK()+'/t_RF-02_lawn_olive_trees.jpg" alt="حديقة السطح"><div><b>حديقة السطح</b><span class="mut">عشب وأشجار زيتون وبرجولتا جلسة وطعام — اضغط لمعرض الصور</span></div>'}
-   else if(m==='street'){delete c.dataset.zoom;delete c.dataset.film;c.dataset.gal='GF';c.dataset.i='20';c.innerHTML='<img src="assets/u/GF/t_GF-30_entry_to_lobby.jpg?v=8" alt="اللوبي"><div><b>اللوبي والواجهة التجارية</b><span class="mut">مدخل سكني بطابع فندقي ومحلات على الشارع</span></div>'}
+   else if(m==='street'){delete c.dataset.zoom;delete c.dataset.film;c.dataset.gal='GF';c.dataset.i='20';c.innerHTML='<img src="assets/u/GF/t_GF-30_entry_to_lobby.jpg?v=9" alt="اللوبي"><div><b>اللوبي والواجهة التجارية</b><span class="mut">مدخل سكني بطابع فندقي ومحلات على الشارع</span></div>'}
    else if(m==='ph'){c.dataset.zoom='assets/u/RF/RF-02_lawn_olive_trees.jpg';delete c.dataset.film;c.innerHTML='<img src="assets/u/RF/t_RF-02_lawn_olive_trees.jpg" alt=""><div><b>البنتهاوس والسطح</b><span class="mut">وحدات البنتهاوس تُعلن قريبًا — تواصل مع المبيعات للحجز المبكر</span></div>'}}
   const ph=$('phVid');
   if(m==='intro'){showView('vExt');$('vExt').classList.remove('zoom');setVB(vbFor('full'))}
