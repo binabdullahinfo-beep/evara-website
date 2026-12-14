@@ -818,7 +818,7 @@ async function renderAuth(){const b=$('authBox');
 async function onSession(sess){meEmail=sess?.user?.email?.toLowerCase()||null;role=null;admin=false;
   if(meEmail){const {data}=await sb.from('staff').select('role').eq('email',meEmail).maybeSingle();role=data?.role||null;admin=!!role}
   showAdminSection();await renderAuth();
-  if(admin){try{localStorage.setItem('evStaff','1')}catch(e){}loadSales();loadPays();loadBrokers();loadLeads();loadHolds();renderAdmin()}else{S={};P=[];BRK=[];LEADS=[];HOLDS=[];brkLoaded=false}
+  if(admin){try{localStorage.setItem('evStaff','1')}catch(e){}try{startLive()}catch(e){}loadSales();loadPays();loadBrokers();loadLeads();loadHolds();renderAdmin()}else{try{stopLive()}catch(e){}S={};P=[];BRK=[];LEADS=[];HOLDS=[];brkLoaded=false}
   if(selUnit&&$('side').classList.contains('on'))openUnit(selUnit)}
 let STAFF=[];
 async function aStf(){const {data}=await sb.from('staff').select('*').order('added_at');STAFF=data||[];
@@ -838,7 +838,11 @@ document.addEventListener('click',async e=>{const t=e.target.closest('#logout,[d
 });
 addEventListener('hashchange',showAdminSection);
 if(sb){loadUnits();loadSettings();
-  sb.channel('evara').on('postgres_changes',{event:'*',schema:'public',table:'units'},deb(loadUnits)).on('postgres_changes',{event:'*',schema:'public',table:'settings'},deb(loadSettings)).on('postgres_changes',{event:'*',schema:'public',table:'progress'},deb(()=>loadProgress())).on('postgres_changes',{event:'*',schema:'public',table:'sales'},deb(()=>admin&&loadSales())).on('postgres_changes',{event:'*',schema:'public',table:'payments'},deb(()=>admin&&loadPays())).on('postgres_changes',{event:'*',schema:'public',table:'leads'},deb(()=>admin&&loadLeads())).on('postgres_changes',{event:'*',schema:'public',table:'holds'},deb(()=>admin&&loadHolds())).subscribe();
+  /* live updates (websocket) only for signed-in staff; public visitors poll quietly so a launch-day crowd never hits the realtime connection cap */
+  window.startLive=()=>{if(window.LIVE)return;window.LIVE=sb.channel('evara').on('postgres_changes',{event:'*',schema:'public',table:'units'},deb(loadUnits)).on('postgres_changes',{event:'*',schema:'public',table:'settings'},deb(loadSettings)).on('postgres_changes',{event:'*',schema:'public',table:'progress'},deb(()=>loadProgress())).on('postgres_changes',{event:'*',schema:'public',table:'sales'},deb(()=>admin&&loadSales())).on('postgres_changes',{event:'*',schema:'public',table:'payments'},deb(()=>admin&&loadPays())).on('postgres_changes',{event:'*',schema:'public',table:'leads'},deb(()=>admin&&loadLeads())).on('postgres_changes',{event:'*',schema:'public',table:'holds'},deb(()=>admin&&loadHolds())).subscribe()};
+  window.stopLive=()=>{if(window.LIVE){try{sb.removeChannel(window.LIVE)}catch(e){}window.LIVE=null}};
+  let lastPoll=Date.now(),lastCfg=Date.now();const poll=f=>{if(window.LIVE||document.hidden)return;if(!f&&Date.now()-lastPoll<55000)return;lastPoll=Date.now();loadUnits();if(Date.now()-lastCfg>300000){lastCfg=Date.now();loadSettings();try{loadProgress(true)}catch(e){}}};
+  setInterval(()=>poll(false),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastPoll>30000)poll(true)});
   setTimeout(()=>{sb.auth.getSession().then(({data})=>onSession(data.session));sb.auth.onAuthStateChange((ev,sess)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')onSession(sess)})},0);}
 showAdminSection();
 /* ================= v3: top bar, quick contact, key facts, model cards, photo categories, FAQ ================= */
