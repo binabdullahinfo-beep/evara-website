@@ -240,6 +240,7 @@ body.navon .nav{transform:none}
 body.navon .langsw{opacity:0;pointer-events:none}
 .nbrand{text-decoration:none;line-height:1.05;margin-inline-end:auto}
 .nbrand b{font:700 21px Alexandria}
+.nbrand .logo{flex-direction:column;gap:0}.nbrand .logo .en{margin-top:.3em}
 .nbrand small{display:block;font:500 9px Jost;letter-spacing:.22em;color:var(--mut)}
 .nlinks{display:flex;gap:2px}
 .nlinks a{text-decoration:none;color:#d8d2c8;font-weight:600;font-size:15px;padding:8px 13px;border-radius:99px;white-space:nowrap}
@@ -353,7 +354,7 @@ footer{border-top-color:rgba(201,166,107,.3)}
 html.sheet .staffbar{display:none}
 @media(min-width:761px){.staffbar{top:76px;bottom:auto}}
 .top{background:linear-gradient(180deg,rgba(13,21,32,.6),rgba(13,21,32,0))}
-@media(max-width:760px){#film .flogo{top:76px}
+@media(max-width:760px){#film .flogo{top:14px}
 .staffbar{inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));justify-content:space-between}body.navon .staffbar{bottom:calc(80px + env(safe-area-inset-bottom))}}
 @media(max-width:960px){.nlinks{background:rgba(20,31,46,.98)}}
 @media(max-width:760px){body.intro #vExt::after{background:linear-gradient(0deg,rgba(15,23,34,.95) 30%,transparent 62%)}
@@ -910,7 +911,7 @@ const ICHAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColo
 function renderNav(){const n=$('nav');if(!n)return;const open=n.classList.contains('open');
   const links=[['#loc','الموقع','Location'],['#models','النماذج','Models'],['#life','الحياة في إيڤارا','Life at EVARA'],['#gallery','الواجهة','Exterior'],...(typeof PRG!=='undefined'&&PRG?[['#build','الإنجاز','Progress']]:[]),['#faq','الأسئلة','FAQ'],['#contact','تواصل معنا','Contact']];
   const w=waLink('مرحبًا، أرغب بحجز زيارة لمشروع إيڤارا ريزيدنس');
-  n.innerHTML=`<a class="nbrand" href="#exp" aria-label="${T('إيڤارا ريزيدنس، إلى أعلى الصفحة','EVARA Residences, back to top')}"><span class="logo"><svg class="lg"><use href="#evLogo"/></svg></span></a>
+  n.innerHTML=`<a class="nbrand" href="#exp" aria-label="${T('إيڤارا ريزيدنس، إلى أعلى الصفحة','EVARA Residences, back to top')}"><span class="logo"><svg class="lg"><use href="#evLogo"/></svg><svg class="en"><use href="#evEnbar"/></svg></span></a>
   <nav class="nlinks" id="nlinks" aria-label="${T('أقسام الصفحة','Page sections')}">${links.map(([h,a,e])=>`<a href="${h}">${T(a,e)}</a>`).join('')}</nav>
   <div class="nlang" role="group" aria-label="Language / اللغة" data-raw><button data-l="ar" lang="ar" aria-pressed="${LANG==='ar'}" aria-label="العربية">ع</button><button data-l="en" lang="en" aria-pressed="${LANG==='en'}" aria-label="English">EN</button></div>
   <a class="pill w sm ncta" href="${esc(w.href)}"${w.ext?' target="_blank" rel="noopener"':''}>${T('احجز زيارة','Book a visit')}</a>
