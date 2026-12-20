@@ -170,7 +170,7 @@ td input{margin:0;min-height:38px;padding:5px 8px}
 .bookf{display:grid;gap:10px;margin-top:12px}#callF{margin-top:16px}#callF .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px}#callF .pill svg{width:18px;height:18px;flex:none}
 .bookf label{display:grid;gap:5px;font-size:13px;color:var(--mut)}
 .bookf input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b0e16;color:var(--ink);padding:10px 12px;font:inherit;font-size:16px;width:100%}
-.bookf .tsw{min-height:0}.bookf .bmsg{color:#8fe0b2;font-weight:600;min-height:0}
+.bookf .tsw{min-height:0;display:flex;justify-content:center}.bookf .bmsg{color:#8fe0b2;font-weight:600;min-height:0}
 .bookf .bmsg:empty{display:none}
 .pplan{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}.pplan legend{font-size:13px;color:var(--mut);margin:0 0 6px;padding:0}
 .bookf label.popt{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#111b28;cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s}
@@ -1226,8 +1226,8 @@ document.addEventListener('visibilitychange',()=>{waAway();waBack()});addEventLi
 /* booking bot check (Cloudflare Turnstile) — the hold goes through the 'book' server function, which verifies it and limits holds per device */
 const TS_KEY='0x4AAAAAAG40bKi44R5eEJ35',BOOK_FN='https://emcbojzwilkuphkvocxc.supabase.co/functions/v1/book';
 let tsP=null;const tsLoad=()=>tsP||(tsP=new Promise((ok,no)=>{if(window.turnstile)return ok(window.turnstile);const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;sc.onload=()=>ok(window.turnstile);sc.onerror=()=>{tsP=null;no()};document.head.appendChild(sc)}));
-function tsInit(f){const el=f&&f.querySelector('.tsw');if(!el||el.dataset.w)return;el.dataset.w='p';tsLoad().then(ts=>{if(!el.isConnected)return;el.dataset.w=ts.render(el,{sitekey:TS_KEY,appearance:'interaction-only',language:LANG==='en'?'en':'ar','refresh-expired':'auto',callback:t=>{el.dataset.t=t},'expired-callback':()=>{delete el.dataset.t},'error-callback':()=>{delete el.dataset.t}})}).catch(()=>{delete el.dataset.w})}
-async function tsToken(f){const el=f.querySelector('.tsw');if(!el)return'';tsInit(f);for(let i=0;i<60&&!el.dataset.t;i++)await new Promise(r=>setTimeout(r,250));const t=el.dataset.t||'';delete el.dataset.t;if(t&&window.turnstile&&el.dataset.w&&el.dataset.w!=='p')setTimeout(()=>{try{turnstile.reset(el.dataset.w)}catch(e){}},50);return t}
+function tsInit(f){const el=f&&f.querySelector('.tsw');if(!el||el.dataset.w)return;el.dataset.w='p';tsLoad().then(ts=>{if(!el.isConnected)return;el.dataset.w=ts.render(el,{sitekey:TS_KEY,appearance:'interaction-only',language:LANG==='en'?'en':'ar','refresh-expired':'auto',callback:t=>{el.dataset.t=t},'expired-callback':()=>{delete el.dataset.t},'error-callback':()=>{delete el.dataset.t},'before-interactive-callback':()=>{el.dataset.ia='1'},'after-interactive-callback':()=>{delete el.dataset.ia}})}).catch(()=>{delete el.dataset.w})}
+async function tsToken(f){const el=f.querySelector('.tsw');if(!el)return'';tsInit(f);for(let i=0;i<60&&!el.dataset.t&&!el.dataset.ia;i++)await new Promise(r=>setTimeout(r,250));if(!el.dataset.t&&el.dataset.ia)return'need';const t=el.dataset.t||'';delete el.dataset.t;if(t&&window.turnstile&&el.dataset.w&&el.dataset.w!=='p')setTimeout(()=>{try{turnstile.reset(el.dataset.w)}catch(e){}},50);return t}
 document.addEventListener('focusin',e=>{const f=e.target.closest&&e.target.closest('.bookf');if(f)tsInit(f)});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.classList||!f.classList.contains('bookf'))return;e.preventDefault();
   if(f.dataset.busy)return;
@@ -1248,7 +1248,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(!f.classList||!
   // open the WhatsApp tab now (inside the tap) so phones do not block it; it is pointed at WhatsApp once the hold is confirmed
   const win=hasWa?window.open('','_blank'):null;
   const btn=f.querySelector('button[type=submit]');f.dataset.busy='1';if(btn)btn.disabled=true;msg.textContent=T('جارٍ حجز الوحدة…','Holding the unit…');
-  let r=null;try{const tok=await tsToken(f);if(tok){const res=await fetch(BOOK_FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:tok,unit:u.code,name,phone,ref:bref||REF||null,plan,page:(location.pathname+location.hash).slice(0,200)})});r=res.ok?await res.json():null}}catch(err){r=null}
+  let r=null;try{const tok=await tsToken(f);if(tok==='need'){delete f.dataset.busy;if(btn)btn.disabled=false;if(win)win.close();msg.textContent=T('اضغط على مربع «أنا إنسان» بالأعلى، ثم اضغط زر الحجز مرة أخرى.','Tick the "Verify you are human" box above, then press the booking button again.');f.querySelector('.tsw').scrollIntoView({block:'center',behavior:'smooth'});return}if(tok){const res=await fetch(BOOK_FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:tok,unit:u.code,name,phone,ref:bref||REF||null,plan,page:(location.pathname+location.hash).slice(0,200)})});r=res.ok?await res.json():null}}catch(err){r=null}
   delete f.dataset.busy;if(btn)btn.disabled=false;
   if(r&&r.ok){const w=waTo(base+'\n'+T('تم حجز الوحدة مؤقتًا باسمي من الموقع لمدة '+hAr(HH())+'.','The unit is held in my name on the website for '+hEn(HH())+'.'),bref);
     saveMyHold(u.code,{until:r.until,wa:w});
