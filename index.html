@@ -170,7 +170,7 @@ td input{margin:0;min-height:38px;padding:5px 8px}
 .bookf{display:grid;gap:10px;margin-top:12px}#callF{margin-top:16px}#callF .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px}#callF .pill svg{width:18px;height:18px;flex:none}
 .bookf label{display:grid;gap:5px;font-size:13px;color:var(--mut)}
 .bookf input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0b0e16;color:var(--ink);padding:10px 12px;font:inherit;font-size:16px;width:100%}
-.bookf .bmsg{color:#8fe0b2;font-weight:600;min-height:0}
+.bookf .tsw{min-height:0}.bookf .bmsg{color:#8fe0b2;font-weight:600;min-height:0}
 .bookf .bmsg:empty{display:none}
 .pplan{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}.pplan legend{font-size:13px;color:var(--mut);margin:0 0 6px;padding:0}
 .bookf label.popt{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#111b28;cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s}
@@ -1202,7 +1202,7 @@ function bookBlock(u){
   const rs=u.status==='reserved';
   return `<div class="book" id="bookBox"><h4>${T('احجز وحدتك','Book your unit')} <span class="lat">${esc(u.code)}</span></h4>
   <p class="mut">${rs?T('هذه الوحدة محجوزة حاليًا. أرسل طلبك ونبلغك إذا صارت متاحة.','This unit is currently reserved. Send your request and we will tell you if it becomes available.'):T('اكتب اسمك ورقمك واختر طريقة الدفع. عند الإرسال تُحجز الوحدة باسمك مؤقتًا لمدة '+hAr(HH())+' حتى يتواصل معك فريق المبيعات لتأكيد الحجز، ويصلهم طلبك على واتساب.','Enter your name and number and choose how to pay. When you send, the unit is held in your name for '+hEn(HH())+' until our sales team contacts you to confirm, and your request reaches them on WhatsApp.')}</p>
-  <form class="bookf" data-unit="${esc(u.code)}" novalidate><label>${T('الاسم','Name')}<input name="name" required autocomplete="name"></label><label>${T('رقم الهاتف','Phone number')}<input name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="+968"${rs?'':' required'}></label>${planField(u)}${REF?`<label>${T('رمز الوسيط','Agent code')}<input name="ref" dir="ltr" value="${esc(REF)}" readonly tabindex="-1" aria-readonly="true" style="opacity:.75;cursor:not-allowed"></label>`:''}<button class="pill w" type="submit">${rs?T('أرسل طلبك','Send your request'):T('احجز الوحدة وأرسل الطلب','Hold the unit and send the request')}</button><p class="bmsg" role="status"></p></form></div>`}
+  <form class="bookf" data-unit="${esc(u.code)}" novalidate><label>${T('الاسم','Name')}<input name="name" required autocomplete="name"></label><label>${T('رقم الهاتف','Phone number')}<input name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="+968"${rs?'':' required'}></label>${planField(u)}${rs?'':'<div class="tsw"></div>'}${REF?`<label>${T('رمز الوسيط','Agent code')}<input name="ref" dir="ltr" value="${esc(REF)}" readonly tabindex="-1" aria-readonly="true" style="opacity:.75;cursor:not-allowed"></label>`:''}<button class="pill w" type="submit">${rs?T('أرسل طلبك','Send your request'):T('احجز الوحدة وأرسل الطلب','Hold the unit and send the request')}</button><p class="bmsg" role="status"></p></form></div>`}
 /* units this visitor has just held (kept in the browser for the hold's life) */
 function myHolds(){try{return JSON.parse(localStorage.getItem('evHolds')||'{}')}catch(e){return {}}}
 function myHold(c){const h=myHolds()[c];if(!h||Date.parse(h.until)<=Date.now())return null;const x=units().find(z=>z.code===c);return x&&x.held?h:null}
@@ -1223,6 +1223,12 @@ function waBack(){if(!waPend||!waPend.away||document.hidden)return;const p=waPen
   t.querySelector('button').onclick=()=>t.classList.remove('on');
   requestAnimationFrame(()=>t.classList.add('on'));clearTimeout(waBack.h);waBack.h=setTimeout(()=>t.classList.remove('on'),7000)}
 document.addEventListener('visibilitychange',()=>{waAway();waBack()});addEventListener('blur',waAway);addEventListener('focus',waBack);addEventListener('pageshow',waBack);
+/* booking bot check (Cloudflare Turnstile) — the hold goes through the 'book' server function, which verifies it and limits holds per device */
+const TS_KEY='1x00000000000000000000AA',BOOK_FN='https://emcbojzwilkuphkvocxc.supabase.co/functions/v1/book';
+let tsP=null;const tsLoad=()=>tsP||(tsP=new Promise((ok,no)=>{if(window.turnstile)return ok(window.turnstile);const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;sc.onload=()=>ok(window.turnstile);sc.onerror=()=>{tsP=null;no()};document.head.appendChild(sc)}));
+function tsInit(f){const el=f&&f.querySelector('.tsw');if(!el||el.dataset.w)return;el.dataset.w='p';tsLoad().then(ts=>{if(!el.isConnected)return;el.dataset.w=ts.render(el,{sitekey:TS_KEY,appearance:'interaction-only',language:LANG==='en'?'en':'ar','refresh-expired':'auto',callback:t=>{el.dataset.t=t},'expired-callback':()=>{delete el.dataset.t},'error-callback':()=>{delete el.dataset.t}})}).catch(()=>{delete el.dataset.w})}
+async function tsToken(f){const el=f.querySelector('.tsw');if(!el)return'';tsInit(f);for(let i=0;i<60&&!el.dataset.t;i++)await new Promise(r=>setTimeout(r,250));const t=el.dataset.t||'';delete el.dataset.t;if(t&&window.turnstile&&el.dataset.w&&el.dataset.w!=='p')setTimeout(()=>{try{turnstile.reset(el.dataset.w)}catch(e){}},50);return t}
+document.addEventListener('focusin',e=>{const f=e.target.closest&&e.target.closest('.bookf');if(f)tsInit(f)});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.classList||!f.classList.contains('bookf'))return;e.preventDefault();
   if(f.dataset.busy)return;
   const u=units().find(x=>x.code===f.dataset.unit);if(!u)return;const name=f.name.value.trim(),phone=f.phone.value.trim(),msg=f.querySelector('.bmsg'),bref=REF||(f.ref?.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
@@ -1242,7 +1248,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(!f.classList||!
   // open the WhatsApp tab now (inside the tap) so phones do not block it; it is pointed at WhatsApp once the hold is confirmed
   const win=hasWa?window.open('','_blank'):null;
   const btn=f.querySelector('button[type=submit]');f.dataset.busy='1';if(btn)btn.disabled=true;msg.textContent=T('جارٍ حجز الوحدة…','Holding the unit…');
-  let r=null;try{const res=await sb.rpc('hold_unit',{p_unit:u.code,p_name:name,p_phone:phone,p_ref:bref||REF||null,p_plan:plan,p_page:(location.pathname+location.hash).slice(0,200)});r=res.error?null:res.data}catch(err){r=null}
+  let r=null;try{const tok=await tsToken(f);if(tok){const res=await fetch(BOOK_FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:tok,unit:u.code,name,phone,ref:bref||REF||null,plan,page:(location.pathname+location.hash).slice(0,200)})});r=res.ok?await res.json():null}}catch(err){r=null}
   delete f.dataset.busy;if(btn)btn.disabled=false;
   if(r&&r.ok){const w=waTo(base+'\n'+T('تم حجز الوحدة مؤقتًا باسمي من الموقع لمدة '+hAr(HH())+'.','The unit is held in my name on the website for '+hEn(HH())+'.'),bref);
     saveMyHold(u.code,{until:r.until,wa:w});
@@ -1252,6 +1258,8 @@ document.addEventListener('submit',async e=>{const f=e.target;if(!f.classList||!
   const err=r&&r.err;
   if(err==='taken'){msg.textContent=T('عذرًا، حجز عميل آخر هذه الوحدة قبل لحظات. اختر وحدة أخرى من الوحدات المتاحة.','Sorry, another client has just booked this unit. Please choose another available unit.');loadUnits();return}
   if(err==='phone'){msg.textContent=T('اكتب رقم هاتف صحيح.','Please enter a valid phone number.');f.phone.focus();return}
+  if(err==='limit_ip'){msg.textContent=T('يوجد حجزان مؤقتان قائمان من هذا الجهاز. تواصل مع فريق المبيعات لتأكيدهما أولًا.','There are already two temporary holds from this device. Please contact the sales team to confirm them first.');return}
+  if(err==='bot'){msg.textContent=T('تعذّر التحقق من الحجز. حدّث الصفحة وحاول مرة أخرى.','We could not verify your booking. Please refresh the page and try again.');return}
   if(err==='limit'){msg.textContent=T('لديك حجزان مؤقتان قائمان بهذا الرقم. تواصل مع فريق المبيعات لتأكيدهما أولًا.','You already have two temporary holds with this number. Please contact the sales team to confirm them first.');return}
   // could not reach the server (or it is busy): send the request on WhatsApp without the hold
   logLead({kind:'booking',unit:u.code,name,phone,ref:bref||null});
