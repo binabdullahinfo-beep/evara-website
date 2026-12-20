@@ -468,7 +468,7 @@ body.evi-on #film .fx h1,body.evi-on #film .fx p,body.evi-on #film .row{animatio
 <script>
 (function(){
   var E=document.getElementById('evi');if(!E)return;
-  var PREVIEW=true; /* preview build: plays on every load. Live build: once per visit (session) */
+  var PREVIEW=false; /* true = play on every load (testing). false = once per visit (session) */
   var seen=false;try{seen=sessionStorage.getItem('evi')==='1'}catch(e){}
   var skip=(!PREVIEW&&seen)||/#./.test(location.hash);
   if(skip){E.remove();return}
