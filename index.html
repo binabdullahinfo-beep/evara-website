@@ -1145,7 +1145,7 @@ function renderFacts(){const el=$('facts');if(!el)return;const us=units(),apts=u
   const pr=av.map(u=>num(u.price)).filter(p=>p>0),from=pr.length?Math.min(...pr):0,ar=MODELS.map(m=>m.sale);
   const money=v=>LANG==='en'?v.toLocaleString('en-US')+' OMR':omr(v);
   const items=[[T('تبدأ الأسعار من','Prices from'),loaded&&from?money(from):'—'],
-    [T('الشقق','Apartments'),T('غرفة وغرفتا نوم','1 and 2 bedrooms')+' · '+Math.min(...ar)+'–'+Math.max(...ar)+' '+T('م²','m²')],
+    [T('الشقق','Apartments'),T('غرفة وغرفتا نوم','1 and 2 bedrooms')+' · '+'\u2066'+Math.min(...ar)+'\u2060–\u2060'+Math.max(...ar)+'\u2069\u00a0'+T('م²','m²')],
     [T('الموقع','Location'),T('بجوار مدينة السلطان هيثم','Next to Sultan Haitham City')],
     [T('المتاح الآن','Available now'),loaded?(LANG==='en'?`${av.length} flats · ${avS.length} shops`:`${av.length} شقة · ${avS.length} محلات`):'—'],
     [T('التسليم المتوقع','Expected handover'),CFG.handover?hand(CFG.handover):'—']];
@@ -1160,7 +1160,7 @@ renderModels=function(){const box=$('mgrid');if(!box)return;const all=units(),c=
     <div class="mca">${np?`<button class="pill sm" data-gal="${gk}" data-i="0">${T('الصور','Photos')} (${np})</button>`:''}<button class="pill sm w" data-model="${m.n}">${T('اختر شقة','Choose a flat')}</button></div></div></article>`}).join('')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(!b)return;MF=+b.dataset.mf;renderModels();const g=$('mgrid');if(g&&g.getBoundingClientRect().top<0)g.scrollIntoView({behavior:'smooth',block:'start'})});
 function renderFaq(){const el=$('faqL');if(!el)return;const one=MODELS.filter(m=>m.beds===1).map(m=>m.sale),two=MODELS.filter(m=>m.beds===2).map(m=>m.sale),sh=SHOPS.map(s=>s.area);
-  const rng=a=>Math.min(...a)+'–'+Math.max(...a)+' '+T('م²','m²');const was=[...el.querySelectorAll('details')].map(d=>d.open);
+  const rng=a=>'\u2066'+Math.min(...a)+'\u2060–\u2060'+Math.max(...a)+'\u2069\u00a0'+T('م²','m²');const was=[...el.querySelectorAll('details')].map(d=>d.open);
   const Q=[[T('ما أنواع الوحدات المتوفرة؟','What types of units are available?'),T(`شقق بغرفة نوم واحدة (${rng(one)})، وشقق بغرفتي نوم (${rng(two)})، ومحلات تجارية في الدور الأرضي (${rng(sh)}).`,`One-bedroom apartments (${rng(one)}), two-bedroom apartments (${rng(two)}), and shops on the ground floor (${rng(sh)}).`)],
     [T('كيف تُحدد الأسعار؟','How are prices set?'),T('سعر كل وحدة حسب مساحتها الكلية. سعر كل شقة ومحل وحالته (متاح، محجوز، مباع) يظهر في هذا الموقع ويتحدث مباشرة.','Each unit is priced by its total area. The price and status (available, reserved, sold) of every flat and shop is shown on this site and updates live.')],
     [T('متى التسليم المتوقع؟','When is the expected handover?'),CFG.handover?T(`التسليم المتوقع ${CFG.handover}.`,`The expected handover is ${hand(CFG.handover)}.`):T('يُعلن موعد التسليم قريبًا.','The handover date will be announced soon.')],
